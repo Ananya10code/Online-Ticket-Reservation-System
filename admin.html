@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Admin Panel</h2>
+<a href="{{ url_for('add_schedule') }}">Add Schedule</a>
+<ul>
+{% for s in schedules %}
+    <li>{{ s['title'] }}: {{ s['source'] }} → {{ s['destination'] }} on {{ s['date'] }} {{ s['time'] }} (Seats: {{ s['total_seats'] }})</li>
+{% else %}
+    <li>No schedules.</li>
+{% endfor %}
+</ul>
+{% endblock %}

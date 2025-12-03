@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ schedule['title'] }}: {{ schedule['source'] }} → {{ schedule['destination'] }}</h2>
+<p>Date: {{ schedule['date'] }} Time: {{ schedule['time'] }} Price: ₹{{ schedule['price'] }}</p>
+<h3>Select Seat</h3>
+{% if not session.get('user_id') %}
+    <p>Please <a href="{{ url_for('login') }}">login</a> to book.</p>
+{% else %}
+    <form method="post" action="{{ url_for('book', schedule_id=schedule['id']) }}">
+        <label>Seat number (1 - {{ schedule['total_seats'] }}):</label>
+        <input name="seat" type="number" min="1" max="{{ schedule['total_seats'] }}" required>
+        <button type="submit">Book (simulate payment)</button>
+    </form>
+    <p>Booked seats: {{ booked }}</p>
+{% endif %}
+{% endblock %}

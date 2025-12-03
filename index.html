@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Upcoming Schedules</h1>
+<ul>
+{% for s in schedules %}
+    <li><a href="{{ url_for('schedule_detail', schedule_id=s['id']) }}">{{ s['title'] }}: {{ s['source'] }} → {{ s['destination'] }} on {{ s['date'] }} {{ s['time'] }} (₹{{ s['price'] }})</a></li>
+{% else %}
+    <li>No schedules yet. Admin can add schedules.</li>
+{% endfor %}
+</ul>
+{% endblock %}

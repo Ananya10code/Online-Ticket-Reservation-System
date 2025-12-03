@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Search Schedules</h2>
+<form method="post">
+    Source: <input name="source"> Destination: <input name="destination">
+    <button type="submit">Search</button>
+</form>
+<hr>
+<ul>
+{% for s in schedules %}
+    <li><a href="{{ url_for('schedule_detail', schedule_id=s['id']) }}">{{ s['title'] }}: {{ s['source'] }} → {{ s['destination'] }} on {{ s['date'] }} {{ s['time'] }} (₹{{ s['price'] }})</a></li>
+{% else %}
+    <li>No results.</li>
+{% endfor %}
+</ul>
+{% endblock %}

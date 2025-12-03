@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>My Bookings</h2>
+<ul>
+{% for b in bookings %}
+    <li>Booking #{{ b['booking_id'] }} - {{ b['title'] }} on {{ b['date'] }} {{ b['time'] }} Seat: {{ b['seat_number'] }} Price: ₹{{ b['price'] }} 
+        - <a href="{{ url_for('cancel', booking_id=b['booking_id']) }}">Cancel</a></li>
+{% else %}
+    <li>No bookings yet.</li>
+{% endfor %}
+</ul>
+{% endblock %}
